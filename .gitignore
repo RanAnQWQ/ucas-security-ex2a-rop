@@ -1,0 +1,11 @@
+﻿__pycache__/
+*.pyc
+targets/ret2text
+targets/ret2shellcode
+targets/ret2syscall
+targets/ret2libc1
+targets/ret2libc2
+targets/ret2libc3
+targets/ret2dlresolve
+doc/report.docx
+doc/_frames/
