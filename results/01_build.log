@@ -1,0 +1,100 @@
+[*] building ret2text      /usr/bin/ld: /tmp/ccOmtFVp.o: in function `vuln':
+ret2text.c:(.text+0x27): warning: the `gets' function is dangerous and should not be used.
+ok
+[*] building ret2shellcode /usr/bin/ld: /tmp/ccC3SDqw.o: in function `vuln':
+ret2shellcode.c:(.text+0x58): warning: the `gets' function is dangerous and should not be used.
+ok
+[*] building ret2syscall   /usr/bin/ld: /tmp/ccfTwnIU.o: in function `vuln':
+ret2syscall.c:(.text+0xe): warning: the `gets' function is dangerous and should not be used.
+ok
+[*] building ret2libc1     /usr/bin/ld: /tmp/ccAdm3ow.o: in function `vuln':
+ret2libc1.c:(.text+0x27): warning: the `gets' function is dangerous and should not be used.
+ok
+[*] building ret2libc2     /usr/bin/ld: /tmp/ccHJfDBg.o: in function `vuln':
+ret2libc2.c:(.text+0x40): warning: the `gets' function is dangerous and should not be used.
+ok
+[*] building ret2libc3     /usr/bin/ld: /tmp/ccz9RaH9.o: in function `vuln':
+ret2libc3.c:(.text+0x40): warning: the `gets' function is dangerous and should not be used.
+ok
+[*] building ret2dlresolve ret2dlresolve.c: In function ‘vuln’:
+ret2dlresolve.c:27:5: warning: ‘read’ writing 512 bytes into a region of size 100 overflows the destination [-Wstringop-overflow=]
+   27 |     read(0, s, 0x200);      /* <== 栈溢出点（read 本身二进制安全） */
+      |     ^~~~~~~~~~~~~~~~~
+ret2dlresolve.c:24:10: note: destination object ‘s’ of size 100
+   24 |     char s[100];
+      |          ^
+In file included from ret2dlresolve.c:20:
+/usr/include/unistd.h:371:16: note: in a call to function ‘read’ declared with attribute ‘access (write_only, 2, 3)’
+  371 | extern ssize_t read (int __fd, void *__buf, size_t __nbytes) __wur
+      |                ^~~~
+ret2dlresolve.c:27:5: warning: ‘read’ writing 512 bytes into a region of size 100 overflows the destination [-Wstringop-overflow=]
+   27 |     read(0, s, 0x200);      /* <== 栈溢出点（read 本身二进制安全） */
+      |     ^~~~~~~~~~~~~~~~~
+ret2dlresolve.c:24:10: note: destination object ‘s’ of size 100
+   24 |     char s[100];
+      |          ^
+/usr/include/unistd.h:371:16: note: in a call to function ‘read’ declared with attribute ‘access (write_only, 2, 3)’
+  371 | extern ssize_t read (int __fd, void *__buf, size_t __nbytes) __wur
+      |                ^~~~
+ok
+
+[*] done. protections:
+ret2text         Warning: _curses.error: setupterm: could not find terminfo database
+
+Terminal features will not be available.  Consider setting TERM variable to your current terminal name (or xterm).
+RELRO:      Partial RELRO
+Stack:      No canary found
+NX:         NX enabled
+PIE:        No PIE (0x8048000)
+Stripped:   No
+ret2shellcode    Warning: _curses.error: setupterm: could not find terminfo database
+
+Terminal features will not be available.  Consider setting TERM variable to your current terminal name (or xterm).
+RELRO:      Partial RELRO
+Stack:      No canary found
+NX:         NX unknown - GNU_STACK missing
+PIE:        No PIE (0x8048000)
+Stack:      Executable
+RWX:        Has RWX segments
+Stripped:   No
+ret2syscall      Warning: _curses.error: setupterm: could not find terminfo database
+
+Terminal features will not be available.  Consider setting TERM variable to your current terminal name (or xterm).
+RELRO:      Partial RELRO
+Stack:      Canary found
+NX:         NX enabled
+PIE:        No PIE (0x8048000)
+Stripped:   No
+ret2libc1        Warning: _curses.error: setupterm: could not find terminfo database
+
+Terminal features will not be available.  Consider setting TERM variable to your current terminal name (or xterm).
+RELRO:      Partial RELRO
+Stack:      No canary found
+NX:         NX enabled
+PIE:        No PIE (0x8048000)
+Stripped:   No
+ret2libc2        Warning: _curses.error: setupterm: could not find terminfo database
+
+Terminal features will not be available.  Consider setting TERM variable to your current terminal name (or xterm).
+RELRO:      Partial RELRO
+Stack:      No canary found
+NX:         NX enabled
+PIE:        No PIE (0x8048000)
+Stripped:   No
+ret2libc3        Warning: _curses.error: setupterm: could not find terminfo database
+
+Terminal features will not be available.  Consider setting TERM variable to your current terminal name (or xterm).
+RELRO:      Partial RELRO
+Stack:      No canary found
+NX:         NX enabled
+PIE:        No PIE (0x8048000)
+Stripped:   No
+ret2dlresolve    Warning: _curses.error: setupterm: could not find terminfo database
+
+Terminal features will not be available.  Consider setting TERM variable to your current terminal name (or xterm).
+RELRO:      Partial RELRO
+Stack:      No canary found
+NX:         NX enabled
+PIE:        No PIE (0x8048000)
+Stripped:   No
+[exit=0] build.sh

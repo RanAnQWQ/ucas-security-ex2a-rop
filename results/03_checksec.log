@@ -1,0 +1,59 @@
+Warning: _curses.error: setupterm: could not find terminfo database
+
+Terminal features will not be available.  Consider setting TERM variable to your current terminal name (or xterm).
+
+=== ret2text ===
+RELRO:      Partial RELRO
+Stack:      No canary found
+NX:         NX enabled
+PIE:        No PIE (0x8048000)
+Stripped:   No
+
+=== ret2shellcode ===
+RELRO:      Partial RELRO
+Stack:      No canary found
+NX:         NX unknown - GNU_STACK missing
+PIE:        No PIE (0x8048000)
+Stack:      Executable
+RWX:        Has RWX segments
+Stripped:   No
+  buf2 = 0x804c060
+  LOAD 0x8048000-0x80483f0 flags=4
+  LOAD 0x8049000-0x80492a0 flags=5
+  LOAD 0x804a000-0x804a180 flags=4
+  LOAD 0x804bf00-0x804c0c4 flags=6  <== buf2 在这个段里
+
+=== ret2syscall ===
+RELRO:      Partial RELRO
+Stack:      Canary found
+NX:         NX enabled
+PIE:        No PIE (0x8048000)
+Stripped:   No
+
+=== ret2libc1 ===
+RELRO:      Partial RELRO
+Stack:      No canary found
+NX:         NX enabled
+PIE:        No PIE (0x8048000)
+Stripped:   No
+
+=== ret2libc2 ===
+RELRO:      Partial RELRO
+Stack:      No canary found
+NX:         NX enabled
+PIE:        No PIE (0x8048000)
+Stripped:   No
+
+=== ret2libc3 ===
+RELRO:      Partial RELRO
+Stack:      No canary found
+NX:         NX enabled
+PIE:        No PIE (0x8048000)
+Stripped:   No
+
+=== ret2dlresolve ===
+RELRO:      Partial RELRO
+Stack:      No canary found
+NX:         NX enabled
+PIE:        No PIE (0x8048000)
+Stripped:   No

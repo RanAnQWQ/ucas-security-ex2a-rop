@@ -1,0 +1,8 @@
+===== 各题结果速览 =====
+ret2text : [exit=0] exp_ret2text , PWNED出现 1 次
+ret2shellcode : [exit=0] exp_ret2shellcode , PWNED出现 1 次
+ret2syscall : [exit=0] exp_ret2syscall , PWNED出现 1 次
+ret2libc1 : [exit=0] exp_ret2libc1 , PWNED出现 1 次
+ret2libc2 : [exit=0] exp_ret2libc2 , PWNED出现 1 次
+ret2libc3 : [exit=0] exp_ret2libc3 , PWNED出现 1 次
+ret2dlresolve : [exit=0] exp_ret2dlresolve , PWNED出现 1 次

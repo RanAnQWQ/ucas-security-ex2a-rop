@@ -1,0 +1,17 @@
+===== 0. 实验环境 =====
+PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+NAME="Debian GNU/Linux"
+VERSION_ID="12"
+VERSION="12 (bookworm)"
+
+Linux b2c398970282 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 GNU/Linux
+
+gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+
+Warning: _curses.error: setupterm: could not find terminfo database
+
+Terminal features will not be available.  Consider setting TERM variable to your current terminal name (or xterm).
+pwntools: import ok
+capstone 6.0.0
+
+内核 ASLR: 2  (2 = 完全随机化)
