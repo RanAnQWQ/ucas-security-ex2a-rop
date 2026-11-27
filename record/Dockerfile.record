@@ -1,0 +1,28 @@
+# 录制用的附加镜像：在 lab2a:pwn 基础上加虚拟显示、终端、录屏工具
+# 构建: docker build -f Dockerfile.record -t lab2a:rec .
+FROM lab2a:pwn
+
+ENV DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8
+
+RUN set -eux; \
+    ok=0; \
+    for i in 1 2 3 4 5; do \
+        if apt-get -o Acquire::Retries=10 -o Acquire::http::Timeout=45 update \
+           && apt-get -o Acquire::Retries=10 -o Acquire::http::Timeout=45 install -y --no-install-recommends \
+                xvfb xterm x11-utils \
+                ffmpeg \
+                fonts-dejavu-core fonts-wqy-zenhei fonts-wqy-microhei; \
+        then ok=1; break; fi; \
+        echo "apt retry $i"; rm -rf /var/lib/apt/lists/*; sleep 5; \
+    done; \
+    [ "$ok" = "1" ] || exit 1; \
+    rm -rf /var/lib/apt/lists/*
+
+# 自检：Xvfb / xterm / ffmpeg / x264 编码器 / 中文字体
+RUN set -eux; \
+    command -v Xvfb; command -v xterm; command -v ffmpeg; \
+    ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264 && echo "libx264 OK"; \
+    fc-list :lang=zh | head -5
+
+WORKDIR /lab
+CMD ["/bin/bash"]

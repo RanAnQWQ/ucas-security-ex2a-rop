@@ -1,19 +1,19 @@
-[*] building ret2text      /usr/bin/ld: /tmp/ccOmtFVp.o: in function `vuln':
+[*] building ret2text      /usr/bin/ld: /tmp/ccSDhkAb.o: in function `vuln':
 ret2text.c:(.text+0x27): warning: the `gets' function is dangerous and should not be used.
 ok
-[*] building ret2shellcode /usr/bin/ld: /tmp/ccC3SDqw.o: in function `vuln':
+[*] building ret2shellcode /usr/bin/ld: /tmp/ccCLa85t.o: in function `vuln':
 ret2shellcode.c:(.text+0x58): warning: the `gets' function is dangerous and should not be used.
 ok
-[*] building ret2syscall   /usr/bin/ld: /tmp/ccfTwnIU.o: in function `vuln':
+[*] building ret2syscall   /usr/bin/ld: /tmp/cc9VyE37.o: in function `vuln':
 ret2syscall.c:(.text+0xe): warning: the `gets' function is dangerous and should not be used.
 ok
-[*] building ret2libc1     /usr/bin/ld: /tmp/ccAdm3ow.o: in function `vuln':
+[*] building ret2libc1     /usr/bin/ld: /tmp/ccXXzUyN.o: in function `vuln':
 ret2libc1.c:(.text+0x27): warning: the `gets' function is dangerous and should not be used.
 ok
-[*] building ret2libc2     /usr/bin/ld: /tmp/ccHJfDBg.o: in function `vuln':
+[*] building ret2libc2     /usr/bin/ld: /tmp/ccEiUo8X.o: in function `vuln':
 ret2libc2.c:(.text+0x40): warning: the `gets' function is dangerous and should not be used.
 ok
-[*] building ret2libc3     /usr/bin/ld: /tmp/ccz9RaH9.o: in function `vuln':
+[*] building ret2libc3     /usr/bin/ld: /tmp/ccE5x2Zi.o: in function `vuln':
 ret2libc3.c:(.text+0x40): warning: the `gets' function is dangerous and should not be used.
 ok
 [*] building ret2dlresolve ret2dlresolve.c: In function ‘vuln’:

