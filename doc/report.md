@@ -7,7 +7,7 @@
 | 姓名 | 安然 |
 | 学号 | 202618008829001 |
 | 实验编号 | 2A（栈溢出与 ROP 利用） |
-| 代码仓库 | `https://github.com/<你的用户名>/ucas-sss-lab2a`（提交前替换为真实仓库地址） |
+| 代码仓库 | https://github.com/RanAnQWQ/ucas-security-ex2a-rop |
 | 完成日期 | 2026-12-10 |
 
 ---
@@ -703,7 +703,33 @@ edx   0x0        0
 
 ---
 
-# 附录 A：源码与工程结构
+# 附录 A：演示视频说明
+
+视频文件：`安然_202618008829001_ex2A_play.mp4`（1280×720，70 秒，H.264）。
+
+**录制方式**：容器内启动 Xvfb 虚拟显示（1280×720×24），在其中打开 `xterm` 终端并执行
+`demo.sh`，同时用 `ffmpeg -f x11grab` 对这块屏幕做实时抓屏。录下来的是**终端窗口的真实
+像素画面**——命令逐条执行、输出实时滚动、pwntools 的彩色 checksec 结果都原样保留，
+不是后期根据日志重新排版合成的。录制脚本一并提交在 `record/` 目录下，可原样复现：
+
+```bash
+docker build -f record/Dockerfile.record -t lab2a:rec .
+docker run --rm -v "$PWD:/lab" -v "$PWD/record:/rec" lab2a:rec bash /rec/record.sh
+```
+
+**视频内容顺序**：
+
+| 时间 | 内容 |
+| --- | --- |
+| 0:00–0:06 | 标题与环境说明（发行版、glibc、gcc、pwntools、保护配置） |
+| 0:06–0:12 | `sh build.sh` 现场编译 7 个靶场并打印 checksec 结果 |
+| 0:12–1:04 | 依次运行 `exp_ret2text.py` … `exp_ret2dlresolve.py`，每题都打印偏移测量、gadget 选择、ROP 链布局，最后拿到 shell（`uid=0(root)`） |
+| 1:04–1:10 | 收尾：`7 / 7 全部拿到 shell` |
+
+录屏时终端的实际参数是 `-geometry 116x32 -fs 13`（等宽 DejaVu Sans Mono，中文用文泉驿正黑作双宽回退），
+保证 1280 宽下不折行、又能看清每一位地址。
+
+# 附录 B：源码与工程结构
 
 ```
 安然_202618008829001_ex2A_src/
@@ -727,6 +753,9 @@ edx   0x0        0
 │   ├── exp_ret2libc2.py
 │   ├── exp_ret2libc3.py
 │   └── exp_ret2dlresolve.py
+├── tools/                     # 调试辅助：机器码字节扫描、安全 gadget 判定
+├── record/                    # 演示视频的录屏脚本（Xvfb + xterm + ffmpeg x11grab）
+├── doc/                       # 本报告的 Markdown 源与构建脚本
 └── results/                   # 全部运行日志（本报告引用的输出均出自这里）
 ```
 
@@ -737,7 +766,7 @@ docker build -t lab2a:pwn .
 docker run --rm -v "$PWD:/lab" lab2a:pwn bash /lab/run_all.sh
 ```
 
-# 附录 B：完整运行日志
+# 附录 C：完整运行日志
 
 各题完整输出见 `results/exp_*.log`，下面给出汇总：
 
