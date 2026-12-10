@@ -705,17 +705,26 @@ edx   0x0        0
 
 # 附录 A：演示视频说明
 
-视频文件：`安然_202618008829001_ex2A_play.mp4`（1280×720，70 秒，H.264）。
+视频文件：`安然_202618008829001_ex2A_play.mp4`（1600×1000，83 秒，15 fps，H.264）。
 
-**录制方式**：容器内启动 Xvfb 虚拟显示（1280×720×24），在其中打开 `xterm` 终端并执行
-`demo.sh`，同时用 `ffmpeg -f x11grab` 对这块屏幕做实时抓屏。录下来的是**终端窗口的真实
-像素画面**——命令逐条执行、输出实时滚动、pwntools 的彩色 checksec 结果都原样保留，
-不是后期根据日志重新排版合成的。录制脚本一并提交在 `record/` 目录下，可原样复现：
+**录制方式**：在本机 Windows 桌面上，用一个**最大化的终端窗口**运行
+`docker run -it … bash /rec/demo.sh`，同时用 `ffmpeg -f gdigrab` 抓整个桌面
+（关闭鼠标指针绘制），录完统一缩放到 1600×1000。
 
-```bash
-docker build -f record/Dockerfile.record -t lab2a:rec .
-docker run --rm -v "$PWD:/lab" -v "$PWD/record:/rec" lab2a:rec bash /rec/record.sh
+因此视频里能直接看到我的真实桌面：顶部是 Windows Terminal 的标签栏，底部是任务栏
+（含录制时的时间 2026-12-10 10:44），中间是终端里滚动的真实输出——命令逐条执行、
+pwntools 的彩色 checksec 结果、`uid=0(root)` 的 shell 回显都原样保留。**不是后期
+根据日志重新排版合成的**。
+
+录制脚本一并提交在 `record/` 下，可原样复现：
+
+```powershell
+# 前置：Docker Desktop 已启动，且已构建 lab2a:rec 镜像
+powershell -ExecutionPolicy Bypass -File record/record_desktop.ps1 -Bat demo_win.bat
 ```
+
+其中 `record_desktop.ps1` 负责起 ffmpeg、弹出最大化终端、等待 `_done.flag` 出现后
+用 `q` 让它优雅收尾（避免 mp4 缺 moov atom）；`demo_win.bat` 是终端里实际执行的批处理。
 
 **视频内容顺序**：
 
@@ -723,11 +732,12 @@ docker run --rm -v "$PWD:/lab" -v "$PWD/record:/rec" lab2a:rec bash /rec/record.
 | --- | --- |
 | 0:00–0:06 | 标题与环境说明（发行版、glibc、gcc、pwntools、保护配置） |
 | 0:06–0:12 | `sh build.sh` 现场编译 7 个靶场并打印 checksec 结果 |
-| 0:12–1:04 | 依次运行 `exp_ret2text.py` … `exp_ret2dlresolve.py`，每题都打印偏移测量、gadget 选择、ROP 链布局，最后拿到 shell（`uid=0(root)`） |
-| 1:04–1:10 | 收尾：`7 / 7 全部拿到 shell` |
+| 0:12–1:16 | 依次运行 `exp_ret2text.py` … `exp_ret2dlresolve.py`，每题都打印偏移测量、gadget 选择、ROP 链布局，最后拿到 shell（`uid=0(root)`） |
+| 1:16–1:23 | 收尾：`7 / 7 全部拿到 shell` |
 
-录屏时终端的实际参数是 `-geometry 116x32 -fs 13`（等宽 DejaVu Sans Mono，中文用文泉驿正黑作双宽回退），
-保证 1280 宽下不折行、又能看清每一位地址。
+**一个录制时才暴露的工程细节**：宿主是 200% DPI 缩放，Windows 报告的逻辑分辨率是
+1600×1000，但 `gdigrab` 抓到的是物理分辨率 **3200×2000**。若直接编码，90 秒的视频
+要 20 MB 以上；因此抓完先 `scale=1600:1000` 再编码，最终压到 3.6 MB。
 
 # 附录 B：源码与工程结构
 
@@ -754,7 +764,7 @@ docker run --rm -v "$PWD:/lab" -v "$PWD/record:/rec" lab2a:rec bash /rec/record.
 │   ├── exp_ret2libc3.py
 │   └── exp_ret2dlresolve.py
 ├── tools/                     # 调试辅助：机器码字节扫描、安全 gadget 判定
-├── record/                    # 演示视频的录屏脚本（Xvfb + xterm + ffmpeg x11grab）
+├── record/                    # 演示视频：demo 脚本 + 桌面抓屏脚本（ffmpeg gdigrab）
 ├── doc/                       # 本报告的 Markdown 源与构建脚本
 └── results/                   # 全部运行日志（本报告引用的输出均出自这里）
 ```
