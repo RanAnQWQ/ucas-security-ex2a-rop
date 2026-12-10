@@ -720,6 +720,9 @@ pwntools 的彩色 checksec 结果、`uid=0(root)` 的 shell 回显都原样保�
 
 ```powershell
 # 前置：Docker Desktop 已启动，且已构建 lab2a:rec 镜像
+# 另需两个纯 ASCII 的目录联接（避免中文路径传给 cmd/docker 时被 GBK 破坏）：
+#   mklink /J C:\lab2a_src <src 目录>
+#   mklink /J C:\lab2a_rec <record 目录>
 powershell -ExecutionPolicy Bypass -File record/record_desktop.ps1 -Bat demo_win.bat
 ```
 
