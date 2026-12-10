@@ -705,42 +705,69 @@ edx   0x0        0
 
 # 附录 A：演示视频说明
 
-视频文件：`安然_202618008829001_ex2A_play.mp4`（1600×1000，83 秒，15 fps，H.264）。
+视频文件：`安然_202618008829001_ex2A_play.mp4`（1600×1000，**5 分 47 秒**，15 fps，H.264 + AAC，带中文解说）。
 
-**录制方式**：在本机 Windows 桌面上，用一个**最大化的终端窗口**运行
-`docker run -it … bash /rec/demo.sh`，同时用 `ffmpeg -f gdigrab` 抓整个桌面
+## A.1 画面
+
+在本机 Windows 桌面上，用一个**最大化的终端窗口**运行
+`docker run -it … bash /rec/demo_paced.sh`，同时用 `ffmpeg -f gdigrab` 抓整个桌面
 （关闭鼠标指针绘制），录完统一缩放到 1600×1000。
 
 因此视频里能直接看到我的真实桌面：顶部是 Windows Terminal 的标签栏，底部是任务栏
-（含录制时的时间 2026-12-10 10:44），中间是终端里滚动的真实输出——命令逐条执行、
-pwntools 的彩色 checksec 结果、`uid=0(root)` 的 shell 回显都原样保留。**不是后期
-根据日志重新排版合成的**。
+（含录制时的时间 2026-12-10 10:59），中间是终端里滚动的真实输出——命令逐条执行、
+pwntools 的彩色 checksec 结果、`uid=0(root)` 的 shell 回显都原样保留，**不是后期根据
+日志重新排版合成的**。
 
-录制脚本一并提交在 `record/` 下，可原样复现：
+## A.2 解说与节奏
+
+视频带中文解说，每一章分两段：
+
+- **pre**：在敲命令之前讲，说明这一题的场景和思路；
+- **post**：在看到输出之后讲，解释结果。
+
+节奏不是按固定秒数排的，而是**由解说本身的长度决定**：
+
+1. `build_audio.py tts` 先把解说稿合成为语音，量出每段时长，写出 `pace.tsv`；
+2. `demo_paced.sh` 读 `pace.tsv`：每章先 `sleep(pre)` 再敲命令，输出完再 `sleep(post)`，
+   同时把每章的 `CHAPTER_START` / `CMD_DONE` 绝对时间戳记进 `_timeline.tsv`；
+3. 录制时记录 ffmpeg 启动的 `t0`；
+4. `build_audio.py mux` 用 `时间戳 - t0` 把每段语音精确贴回对应画面位置。
+
+这样画面停顿与语音天然同步，不会出现"话说完了画面还在等"或"画面跑完了话没讲完"。
+完整的解说文字见 `record/narration_script.md`，可据此换成真人录音。
+
+## A.3 复现方式
 
 ```powershell
-# 前置：Docker Desktop 已启动，且已构建 lab2a:rec 镜像
+# 前置：Docker Desktop 已启动，已构建 lab2a:rec 镜像
 # 另需两个纯 ASCII 的目录联接（避免中文路径传给 cmd/docker 时被 GBK 破坏）：
 #   mklink /J C:\lab2a_src <src 目录>
 #   mklink /J C:\lab2a_rec <record 目录>
-powershell -ExecutionPolicy Bypass -File record/record_desktop.ps1 -Bat demo_win.bat
+
+python record/build_audio.py tts                      # 1. 生成语音 + pace.tsv
+powershell -ExecutionPolicy Bypass -File record/record_desktop.ps1   # 2. 录制
+python record/build_audio.py mux                      # 3. 贴合音轨
 ```
 
-其中 `record_desktop.ps1` 负责起 ffmpeg、弹出最大化终端、等待 `_done.flag` 出现后
-用 `q` 让它优雅收尾（避免 mp4 缺 moov atom）；`demo_win.bat` 是终端里实际执行的批处理。
-
-**视频内容顺序**：
+## A.4 内容时间轴
 
 | 时间 | 内容 |
 | --- | --- |
-| 0:00–0:06 | 标题与环境说明（发行版、glibc、gcc、pwntools、保护配置） |
-| 0:06–0:12 | `sh build.sh` 现场编译 7 个靶场并打印 checksec 结果 |
-| 0:12–1:16 | 依次运行 `exp_ret2text.py` … `exp_ret2dlresolve.py`，每题都打印偏移测量、gadget 选择、ROP 链布局，最后拿到 shell（`uid=0(root)`） |
-| 1:16–1:23 | 收尾：`7 / 7 全部拿到 shell` |
+| 0:00–0:25 | 标题与环境说明（发行版、glibc、gcc、pwntools、保护配置） |
+| 0:25–0:47 | `sh build.sh` 现场编译 7 个靶场并打印 checksec 结果 |
+| 0:47–5:19 | 依次运行 7 个 exploit，每题"讲解思路 → 执行 → 讲解结果"，都拿到 shell |
+| 5:19–5:47 | 收尾：`7 / 7 全部拿到 shell` 与仓库说明 |
 
-**一个录制时才暴露的工程细节**：宿主是 200% DPI 缩放，Windows 报告的逻辑分辨率是
-1600×1000，但 `gdigrab` 抓到的是物理分辨率 **3200×2000**。若直接编码，90 秒的视频
-要 20 MB 以上；因此抓完先 `scale=1600:1000` 再编码，最终压到 3.6 MB。
+## A.5 两个录制时才暴露的工程细节
+
+**高分屏**：宿主是 200% DPI 缩放，Windows 报告的逻辑分辨率是 1600×1000，但 `gdigrab`
+抓到的是物理分辨率 **3200×2000**。若直接编码，6 分钟的视频要 20 MB 以上；因此抓完先
+`scale=1600:1000` 再编码。
+
+**换行符**：`pace.tsv` 由 Windows 上的 Python 生成，文本模式会把 `\n` 写成 `\r\n`，
+容器里的 `sleep "16.27\r"` 会直接报错跳过——第一次录制就踩了这个坑，结果**只有 post
+停顿失效、pre 正常**（第 2 列没有 CR）。修法是写文件时指定 `newline="\n"`，并在读取端
+加 `tr -d '\r'` 兜底。
 
 # 附录 B：源码与工程结构
 
